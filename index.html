@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Departures | An interactive story</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ========================================
+         1. VINTAGE ILLUSTRATIONS
+    ========================================= -->
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="0"
+         height="0"
+         style="position: absolute;"
+         aria-hidden="true">
+
+        <!-- Suitcase -->
+
+        <symbol id="suitcase" viewBox="0 0 400 330">
+            <image href="assets/suitcase.png"
+                   width="400"
+                   height="330"/>
+        </symbol>
+
+        <!-- Sweater -->
+
+        <symbol id="sweater" viewBox="0 0 200 200">
+            <image href="assets/sweater.png"
+                   width="200"
+                   height="200"/>
+        </symbol>
+
+        <!-- Letter -->
+
+        <symbol id="letter" viewBox="0 0 200 200">
+            <image href="assets/letter.png"
+                   width="200"
+                   height="200"/>
+        </symbol>
+
+        <!-- Photographs -->
+
+        <symbol id="photos" viewBox="0 0 200 200">
+            <image href="assets/photos.png"
+                   width="200"
+                   height="200"/>
+        </symbol>
+
+        <!-- Camera -->
+
+        <symbol id="camera" viewBox="0 0 200 200">
+            <image href="assets/camera.png"
+                   width="200"
+                   height="200"/>
+        </symbol>
+
+        <!-- Journal -->
+
+        <symbol id="journal" viewBox="0 0 200 200">
+            <image href="assets/journal.png"
+                   width="200"
+                   height="200"/>
+        </symbol>
+
+        <!-- Scarf -->
+
+        <symbol id="scarf" viewBox="0 0 200 200">
+            <image href="assets/scarf.png"
+                   width="200"
+                   height="200"/>
+        </symbol>
+
+    </svg>
+
+
+    <!-- ========================================
+         2. CHAPTER 01: INTRODUCTION
+    ========================================= -->
+
+    <main class="intro" id="introduction">
+
+        <!-- Header -->
+
+        <header>
+
+            <a class="brand" href="index.html">
+                DEPARTURES
+            </a>
+
+            <span class="edition">
+                An interactive story
+            </span>
+
+        </header>
+
+
+        <!-- Introduction content -->
+
+        <div class="content">
+
+            <div class="chapter">
+                <span></span>
+                THE NIGHT BEFORE
+            </div>
+
+            <h1>
+                Some goodbyes<br>
+                are beginnings.
+            </h1>
+
+            <p class="intro-tagline">One suitcase. A lifetime of memories. A new beginning.</p>
+
+            <div class="lydia-backstory">
+                <p>Meet Lydia. She is 22, fresh out of college, and has accepted her first job in New York City. Tomorrow, she boards a flight and begins a life of her own.</p>
+                <p>She has dreamed of moving away for years. But tonight, faced with an empty suitcase, she realizes how difficult it is to leave the people, places, and traditions that shaped her.</p>
+                <p class="lydia-mission">Help Lydia choose three meaningful belongings to support her in the city. What will she need most when home is far away?</p>
+            </div>
+
+            <button id="begin">
+                Help Lydia pack
+                <span aria-hidden="true">→</span>
+            </button>
+
+        </div>
+
+
+        <img class="lydia-character" src="assets/lydia.webp"
+             alt="Lydia standing beside her suitcase">
+
+        <!-- Footer -->
+
+        <footer>
+
+            <span>Introduction</span>
+
+            <div class="progress" aria-label="Chapter 1 of 5">
+                <i class="current"></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+            </div>
+
+            <span>Memories of home</span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- ========================================
+         3. CHAPTER 02: PACKING
+    ========================================= -->
+
+    <section class="packing"
+             id="packing"
+             hidden
+             tabindex="-1">
+
+        <!-- Header -->
+
+        <header>
+
+            <a class="brand" href="index.html">
+                DEPARTURES
+            </a>
+
+            <span class="edition">
+                An interactive story
+            </span>
+
+        </header>
+
+
+        <!-- Main packing content -->
+
+        <main class="packing-paper">
+
+            <div class="packing-story-heading">
+                <div class="packing-story-copy">
+                    <div class="chapter">
+                        02 / PACKING
+                    </div>
+
+                    <h2>What should Lydia take to New York?</h2>
+
+                    <p>
+                        Lydia has one suitcase and room for three keepsakes. Explore her memories and consider what each belonging could offer her as she begins her first job and builds a life in New York City.
+                    </p>
+                </div>
+                <img class="scene-lydia packing-lydia" src="assets/lydia.webp" alt="Lydia preparing for her journey">
+            </div>
+
+            <!-- ========================================
+                 INTERACTIVE PACKING AREA
+            ========================================= -->
+
+            <div class="packing-grid">
+
+
+                <!-- LEFT SIDE OBJECTS -->
+
+                <div class="objects objects-left">
+
+                    <!-- Sweater -->
+
+                    <button class="object object-sweater"
+                            data-item="sweater">
+
+                        <svg aria-hidden="true">
+                            <use href="#sweater"/>
+                        </svg>
+
+                        <strong>The sweater</strong>
+
+                        <small>Explore memory ↗</small>
+
+                    </button>
+
+
+                    <!-- Letter -->
+
+                    <button class="object object-letter"
+                            data-item="letter">
+
+                        <svg aria-hidden="true">
+                            <use href="#letter"/>
+                        </svg>
+
+                        <strong>The letter</strong>
+
+                        <small>Explore memory ↗</small>
+
+                    </button>
+
+
+                    <!-- Journal -->
+
+                    <button class="object object-journal"
+                            data-item="journal">
+
+                        <svg aria-hidden="true">
+                            <use href="#journal"/>
+                        </svg>
+
+                        <strong>The journal</strong>
+
+                        <small>Explore memory ↗</small>
+
+                    </button>
+
+                </div>
+
+
+                <!-- CENTER SUITCASE -->
+
+                <div class="case-area">
+
+                    <!-- Vintage suitcase -->
+
+                    <svg class="case-art"
+                         role="img"
+                         aria-label="Open vintage suitcase">
+
+                        <use href="#suitcase"/>
+
+                    </svg>
+
+
+                    <!-- Selected objects appear here -->
+
+                    <div id="packed-items"
+                         class="packed-items"
+                         aria-hidden="true">
+                    </div>
+
+
+                    <!-- Packing counter -->
+
+                    <div id="explored-counter" class="explored-counter" role="status">0 / 6 memories explored</div>
+                    <div id="counter" role="status">
+                        0 / 3 items packed
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDE OBJECTS -->
+
+                <div class="objects objects-right">
+
+                    <!-- Photographs -->
+
+                    <button class="object object-photos"
+                            data-item="photos">
+
+                        <svg aria-hidden="true">
+                            <use href="#photos"/>
+                        </svg>
+
+                        <strong>The photographs</strong>
+
+                        <small>Explore memory ↗</small>
+
+                    </button>
+
+
+                    <!-- Camera -->
+
+                    <button class="object object-camera"
+                            data-item="camera">
+
+                        <svg aria-hidden="true">
+                            <use href="#camera"/>
+                        </svg>
+
+                        <strong>The camera</strong>
+
+                        <small>Explore memory ↗</small>
+
+                    </button>
+
+
+                    <!-- Scarf -->
+
+                    <button class="object object-scarf"
+                            data-item="scarf">
+
+                        <svg aria-hidden="true">
+                            <use href="#scarf"/>
+                        </svg>
+
+                        <strong>The scarf</strong>
+
+                        <small>Explore memory ↗</small>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Packing navigation buttons -->
+
+            <div class="packing-actions">
+
+                <button id="back" class="quiet">
+                    ← Back
+                </button>
+
+                <button id="continue" disabled>
+                    Continue the journey →
+                </button>
+
+            </div>
+
+
+            <!-- Packing instructions -->
+
+            <p id="packing-hint"
+               class="packing-hint"
+               role="status">
+
+                Choose three objects to continue.
+
+            </p>
+
+        </main>
+
+
+        <!-- Footer -->
+
+        <footer>
+
+            <span>Packing</span>
+
+            <div class="progress" aria-label="Chapter 2 of 5">
+                <i></i>
+                <i class="current"></i>
+                <i></i>
+                <i></i>
+                <i></i>
+            </div>
+
+            <span>Memories of home</span>
+
+        </footer>
+
+    </section>
+
+
+    <!-- ========================================
+         4. INTERACTIVE MEMORY POPUP
+    ========================================= -->
+
+    <dialog id="memory" aria-labelledby="memory-title">
+
+        <!-- Close popup -->
+
+        <button id="close-memory"
+                class="close-memory"
+                aria-label="Close memory">
+
+            ×
+
+        </button>
+
+
+        <!-- Object name -->
+
+        <div class="chapter" id="memory-label"></div>
+
+
+        <!-- Object illustration -->
+
+        <svg class="memory-art" aria-hidden="true">
+
+            <use id="memory-icon" href="#camera"/>
+
+        </svg>
+
+
+        <!-- Memory title -->
+
+        <h2 id="memory-title"></h2>
+
+
+        <!-- Memory story -->
+
+        <p id="memory-text"></p>
+        <aside class="new-life-note" aria-labelledby="new-life-heading">
+            <h3 id="new-life-heading">In her new life</h3>
+            <p id="memory-future"></p>
+        </aside>
+
+
+        <!-- Selection status -->
+
+        <p id="memory-status" role="status"></p>
+
+
+        <!-- Memory popup buttons -->
+
+        <div class="memory-actions">
+
+            <button id="browse" class="quiet">
+                Keep browsing
+            </button>
+
+            <button id="pack-item">
+                Pack this item →
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ========================================
+         5. CHAPTER 03: MEMORY
+    ========================================= -->
+    <section class="memory-chapter" id="chapter-three" hidden tabindex="-1" aria-labelledby="chapter-three-title">
+        <header>
+            <a class="brand" href="index.html">DEPARTURES</a>
+            <span class="edition">An interactive story</span>
+        </header>
+
+        <div class="memory-spread">
+            <div class="memory-heading">
+                <div class="chapter">03 / MEMORY</div>
+                <h2 id="chapter-three-title">The things we carry.</h2>
+                <p>Tomorrow, Lydia begins a life of her own. Reflect on how the three keepsakes you chose could help her find her footing in New York.</p>
+            </div>
+
+            <div class="memory-layout">
+                <!-- A visual keepsake on the left, a handwritten reflection on the right -->
+                <div class="keepsake-panel">
+                    <div class="keepsake-frame">
+                        <img class="scene-lydia memory-lydia" src="assets/lydia.webp" alt="Lydia reflecting on her belongings">
+                        <svg class="keepsake-art" aria-hidden="true"><use id="chapter-memory-icon" href="#sweater"/></svg>
+                    </div>
+                    <div class="keepsake-caption" id="chapter-memory-name"></div>
+                    <div class="keepsake-tabs" id="keepsake-tabs" aria-label="Your packed keepsakes"></div>
+                </div>
+
+                <article class="memory-letter" id="memory-letter" aria-live="polite">
+                    <div class="memory-number" id="chapter-memory-number">KEEPSAKE 01 / 03</div>
+                    <h3 id="chapter-memory-title"></h3>
+                    <p class="memory-recollection" id="chapter-memory-story"></p>
+                    <div class="memory-ornament" aria-hidden="true">◇ ───── ◇</div>
+                    <p class="reflection-question" id="chapter-memory-question"></p>
+                    <div class="reflection-choices" id="reflection-choices" role="group" aria-label="Choose a reflection"></div>
+                    <p class="reflection-response" id="reflection-response" role="status"></p>
+                </article>
+            </div>
+
+            <div class="memory-navigation">
+                <button id="previous-memory" class="quiet">← Previous memory</button>
+                <div id="memory-progress" role="status">0 / 3 memories reflected on</div>
+                <button id="next-memory">Next memory →</button>
+            </div>
+            <div class="chapter-controls">
+                <button id="return-packing" class="quiet">← Back to packing</button>
+                <button id="finish-memories" disabled>Continue the journey →</button>
+            </div>
+            <p class="chapter-note" id="reflection-hint">Choose a reflection for each of your three keepsakes to continue.</p>
+        </div>
+
+        <footer>
+            <span>Memory</span>
+            <div class="progress" aria-label="Chapter 3 of 5"><i></i><i></i><i class="current"></i><i></i><i></i></div>
+            <span>Memories of home</span>
+        </footer>
+    </section>
+
+    <!-- ========================================
+         CHAPTER 04: SELECTION — LETTING GO
+    ========================================= -->
+    <section class="selection-chapter" id="chapter-four" hidden tabindex="-1" aria-labelledby="selection-title">
+        <header>
+            <a class="brand" href="index.html">DEPARTURES</a>
+            <span class="edition">An interactive story</span>
+        </header>
+        <div class="selection-paper">
+            <div class="chapter">04 / SELECTION</div>
+            <h2 id="selection-title">Not everything can come with me.</h2>
+            <p class="selection-intro">Lydia cannot bring every piece of home to New York. Choose one of the three belongings left behind and help her say goodbye.</p>
+            <div class="goodbye-objects" id="goodbye-objects" role="group" aria-label="Objects left behind"></div>
+            <article class="farewell-note" id="farewell-note" hidden>
+                <div class="chapter">A FINAL GOODBYE</div>
+                <div class="farewell-lydia-layout">
+                    <img class="scene-lydia farewell-lydia" src="assets/lydia.webp" alt="Lydia saying goodbye to home">
+                    <div>
+                        <h3 id="farewell-title"></h3>
+                        <p id="farewell-story"></p>
+                    </div>
+                </div>
+                <p class="farewell-question">What would you help Lydia say before she leaves?</p>
+                <div id="farewell-choices" class="reflection-choices" role="group" aria-label="Choose your goodbye"></div>
+                <p id="farewell-response" role="status"></p>
+            </article>
+            <div class="chapter-controls">
+                <button id="return-memories" class="quiet">← Back to memories</button>
+                <button id="finish-selection" disabled>Close the suitcase →</button>
+            </div>
+            <p id="selection-hint" role="status">Choose an object and a farewell to continue.</p>
+        </div>
+        <footer>
+            <span>Selection</span>
+            <div class="progress" aria-label="Chapter 4 of 5"><i></i><i></i><i></i><i class="current"></i><i></i></div>
+            <span>Memories of home</span>
+        </footer>
+    </section>
+
+    <!-- ========================================
+         CHAPTER 05: DEPARTURE
+    ========================================= -->
+    <section class="departure-chapter" id="chapter-five" hidden tabindex="-1" aria-labelledby="departure-title">
+        <header>
+            <a class="brand" href="index.html">DEPARTURES</a>
+            <span class="edition">An interactive story</span>
+        </header>
+        <div class="departure-scene">
+            <div class="departure-copy">
+                <div class="chapter">05 / DEPARTURE</div>
+                <h2 id="departure-title">One last look.</h2>
+                <p id="departure-line" aria-live="polite"></p>
+                <div class="departure-steps" id="departure-steps" aria-label="Departure sequence"></div>
+                <button id="departure-next">Take a step forward →</button>
+                <button id="return-selection" class="departure-back">← Back to selection</button>
+            </div>
+            <div class="departure-visual">
+            <div class="departure-window" aria-hidden="true">
+                <div class="departure-sky">
+                    <div class="departure-sun"></div>
+                    <div class="departure-hill hill-far"></div>
+                    <div class="departure-hill hill-near"></div>
+                    <div class="departure-hill hill-front"></div>
+                </div>
+                <div class="nyc-skyline">
+                    <svg viewBox="0 0 640 240" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#70554b" d="M0 240V133H42V104H76V150H104V86H143V129H175V52H203V119H238V150H268V93H300V240Z"/>
+                        <path fill="#483a39" d="M0 240V185H40V139H85V175H124V105H151V137H184V177H219V123H249V88H267V45H276V17H280V45H290V88H310V153H345V113H383V167H414V83H429V36H435V83H457V142H490V105H525V168H564V121H600V159H640V240Z"/>
+                        <g fill="#e6bd83" opacity=".85">
+                        <rect x="133" y="125" width="4" height="7" rx="1"/><rect x="133" y="145" width="4" height="7" rx="1"/><rect x="133" y="165" width="4" height="7" rx="1"/><rect x="133" y="185" width="4" height="7" rx="1"/><rect x="133" y="205" width="4" height="7" rx="1"/><rect x="260" y="105" width="4" height="7" rx="1"/><rect x="260" y="125" width="4" height="7" rx="1"/><rect x="260" y="145" width="4" height="7" rx="1"/><rect x="260" y="165" width="4" height="7" rx="1"/><rect x="260" y="185" width="4" height="7" rx="1"/><rect x="260" y="205" width="4" height="7" rx="1"/><rect x="280" y="105" width="4" height="7" rx="1"/><rect x="280" y="125" width="4" height="7" rx="1"/><rect x="280" y="145" width="4" height="7" rx="1"/><rect x="280" y="165" width="4" height="7" rx="1"/><rect x="280" y="185" width="4" height="7" rx="1"/><rect x="280" y="205" width="4" height="7" rx="1"/><rect x="353" y="135" width="4" height="7" rx="1"/><rect x="353" y="155" width="4" height="7" rx="1"/><rect x="353" y="175" width="4" height="7" rx="1"/><rect x="353" y="195" width="4" height="7" rx="1"/><rect x="353" y="215" width="4" height="7" rx="1"/><rect x="425" y="100" width="4" height="7" rx="1"/><rect x="425" y="120" width="4" height="7" rx="1"/><rect x="425" y="140" width="4" height="7" rx="1"/><rect x="425" y="160" width="4" height="7" rx="1"/><rect x="425" y="180" width="4" height="7" rx="1"/><rect x="425" y="200" width="4" height="7" rx="1"/><rect x="442" y="100" width="4" height="7" rx="1"/><rect x="442" y="120" width="4" height="7" rx="1"/><rect x="442" y="140" width="4" height="7" rx="1"/><rect x="442" y="160" width="4" height="7" rx="1"/><rect x="442" y="180" width="4" height="7" rx="1"/><rect x="442" y="200" width="4" height="7" rx="1"/><rect x="500" y="125" width="4" height="7" rx="1"/><rect x="500" y="145" width="4" height="7" rx="1"/><rect x="500" y="165" width="4" height="7" rx="1"/><rect x="500" y="185" width="4" height="7" rx="1"/><rect x="500" y="205" width="4" height="7" rx="1"/><rect x="574" y="140" width="4" height="7" rx="1"/><rect x="574" y="160" width="4" height="7" rx="1"/><rect x="574" y="180" width="4" height="7" rx="1"/><rect x="574" y="200" width="4" height="7" rx="1"/></g>
+                    </svg>
+                </div>
+                <div class="window-cross"></div>
+                <div class="departure-sill"></div>
+            </div>
+                <img class="scene-lydia departure-lydia" src="assets/lydia.webp" alt="Lydia with her suitcase, ready for a new beginning">
+            </div>
+        </div>
+        <div class="departure-postcard" id="departure-postcard" hidden>
+            <div class="chapter">LYDIA’S KEEPSAKE · NEW YORK CITY</div>
+            <h3>Home is more than a place.</h3>
+            <p class="postcard-destination">From Lydia, at the beginning of a new chapter.</p>
+            <div class="departure-keepsakes" id="departure-keepsakes"></div>
+            <p id="departure-farewell"></p>
+            <p class="departure-signoff">Some goodbyes are beginnings.</p>
+            <button id="save-postcard">Save keepsake as PDF / print</button>
+            <button id="restart-journey" class="quiet">Begin again ↻</button>
+
+        </div>
+        <footer>
+            <span>Departure</span>
+            <div class="progress" aria-label="Chapter 5 of 5"><i></i><i></i><i></i><i></i><i class="current"></i></div>
+            <span>A new beginning</span>
+        </footer>
+    </section>
+
+<!-- ========================================
+         6. JAVASCRIPT
+    ========================================= -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

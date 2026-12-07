@@ -1,0 +1,1417 @@
+/* ========================================
+   1. COLOR PALETTE & GENERAL STYLING
+======================================== */
+
+:root {
+    --cream: #fff2db;
+    --rust: #9b493d;
+    --ink: #2f211a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #35251f;
+    color: var(--cream);
+    font-family: Arial, sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   2. SHARED HEADER & FOOTER
+======================================== */
+
+header,
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    color: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: .28em;
+    text-decoration: none;
+}
+
+.edition,
+footer {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+}
+
+footer {
+    border-top: 1px solid #f3d9bd66;
+    padding-top: 22px;
+}
+
+
+/* ========================================
+   3. SHARED TYPOGRAPHY
+======================================== */
+
+.chapter {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #ebc69b;
+    letter-spacing: .23em;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.chapter span {
+    width: 35px;
+    height: 1px;
+    background: #ebc69b;
+}
+
+h1,
+h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: normal;
+    letter-spacing: -.045em;
+    line-height: 1.02;
+    margin: 26px 0;
+}
+
+h1 {
+    font-size: clamp(52px, 6.7vw, 108px);
+    text-shadow: 0 3px 24px #24171155;
+}
+
+p {
+    font-size: clamp(16px, 1.5vw, 20px);
+    line-height: 1.75;
+    margin: 0 0 32px;
+    color: #fff2df;
+}
+
+
+/* ========================================
+   4. SHARED BUTTON STYLING
+======================================== */
+
+button {
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1px solid #dba989;
+    border-radius: 5px;
+    background: var(--rust);
+    color: #fff5e4;
+    padding: 17px 25px;
+    transition: background .2s, transform .2s;
+}
+
+button span {
+    margin-left: 24px;
+    font-size: 20px;
+    vertical-align: middle;
+}
+
+button:hover {
+    background: #b26350;
+    transform: translateY(-3px);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #fff2db;
+    outline-offset: 5px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+    transform: none;
+}
+
+/* Secondary buttons */
+
+.quiet {
+    background: transparent;
+    color: #6f4d41;
+    border: 1px solid #a77e60;
+}
+
+.quiet:hover {
+    background: #e9cfaa;
+}
+
+
+/* ========================================
+   5. CHAPTER PROGRESS INDICATORS
+======================================== */
+
+.progress {
+    display: flex;
+    gap: 14px;
+}
+
+.progress i {
+    width: 8px;
+    height: 8px;
+    border: 1px solid #e8caaa;
+    transform: rotate(45deg);
+}
+
+.progress .current {
+    background: #ebc69b;
+}
+
+
+/* ========================================
+   6. CHAPTER 01: INTRODUCTION
+======================================== */
+
+.intro {
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    padding: 40px clamp(25px, 6vw, 100px) 30px;
+    overflow: hidden;
+}
+
+/* Rug background */
+
+.intro::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url('assets/rugs.webp') center / cover no-repeat;
+    animation: settle 1.8s ease-out both;
+}
+
+/* Dark background overlay */
+
+.intro::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(32, 19, 16, .82) 0%,
+            rgba(32, 19, 16, .63) 34%,
+            rgba(32, 19, 16, .16) 76%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(28, 16, 12, .68),
+            transparent 25%,
+            transparent 78%,
+            rgba(28, 16, 12, .42)
+        );
+}
+
+/* Introduction text */
+
+.content {
+    margin: auto 0;
+    padding: 70px 0;
+    max-width: 800px;
+    animation: appear 1.1s .15s both;
+}
+
+
+/* ========================================
+   7. CHAPTER 02: PACKING BACKGROUND
+======================================== */
+
+.packing {
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 32px clamp(24px, 4vw, 70px) 26px;
+    overflow: hidden;
+    animation: appear .65s ease both;
+}
+
+/* Rug background */
+
+.packing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url('assets/rugs.webp') center / cover no-repeat;
+    filter: saturate(.95) brightness(.78);
+}
+
+/* Subtle background shading */
+
+.packing::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        180deg,
+        rgba(31, 18, 14, .40),
+        rgba(31, 18, 14, .18) 20%,
+        rgba(31, 18, 14, .18) 80%,
+        rgba(31, 18, 14, .40)
+    );
+}
+
+
+/* ========================================
+   8. PACKING MAIN CONTENT AREA
+======================================== */
+
+.packing-paper {
+    width: min(1500px, 100%);
+    margin: auto;
+    padding: clamp(24px, 3vw, 48px);
+    color: var(--ink);
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 243, 223, .97),
+        rgba(236, 213, 181, .95)
+    );
+    border: 1px solid #bc946b;
+    outline: 1px solid #eac69a;
+    outline-offset: 5px;
+    box-shadow: 0 22px 80px rgba(20, 10, 8, .30);
+    text-align: center;
+}
+
+/* Chapter heading */
+
+.packing-paper .chapter {
+    justify-content: center;
+    color: #855344;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+/* Main packing title */
+
+.packing-paper h2 {
+    font-size: clamp(38px, 4.5vw, 76px);
+    margin: 0 0 16px;
+}
+
+/* Packing description */
+
+.packing-paper > p {
+    color: #65473b;
+    max-width: 1000px;
+    margin: 0 auto 24px;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   9. PACKING GRID & SCATTERED OBJECTS
+======================================== */
+
+.packing-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(12px, 2vw, 30px);
+    margin-top: 20px;
+}
+
+/* Two upper objects and one offset lower object on each side */
+.objects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 18px 4px;
+    min-width: 0;
+}
+
+.object {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    width: 100%;
+    padding: 8px 4px;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transform: rotate(var(--tilt, 0deg));
+    transition: transform .25s ease, background .25s ease, border-color .25s ease;
+}
+
+.object:hover {
+    transform: translateY(-5px) rotate(0deg);
+    background: rgba(255, 243, 223, .45);
+    border-color: rgba(150, 108, 81, .45);
+}
+
+.object svg {
+    display: block;
+    width: 100%;
+    height: clamp(90px, 10vw, 170px);
+    filter: drop-shadow(0 8px 6px rgba(53, 31, 24, .15));
+}
+
+.object strong {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(17px, 1.5vw, 24px);
+    font-weight: normal;
+    text-align: center;
+}
+
+.object small {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: clamp(13px, 1vw, 16px);
+    color: #805749;
+    text-align: center;
+}
+
+.object.is-packed {
+    border-color: rgba(139, 92, 71, .65);
+    background: rgba(214, 189, 147, .22);
+}
+
+.object.is-packed small {
+    color: #465b40;
+    font-weight: bold;
+}
+
+/* Left: sweater and letter at different heights, journal below */
+.object-sweater {
+    --tilt: -4deg;
+    align-self: start;
+}
+
+.object-letter {
+    --tilt: 3deg;
+    margin-top: 65px;
+}
+
+.object-journal {
+    --tilt: -3deg;
+    grid-column: 1 / -1;
+    width: 53%;
+    justify-self: start;
+    margin-left: 14%;
+}
+
+/* Right: mirrored, staggered arrangement */
+.object-photos {
+    --tilt: -3deg;
+    margin-top: 48px;
+}
+
+.object-camera {
+    --tilt: 3deg;
+    align-self: start;
+}
+
+.object-scarf {
+    --tilt: 4deg;
+    grid-column: 1 / -1;
+    width: 53%;
+    justify-self: end;
+    margin-right: 12%;
+}
+
+
+/* ========================================
+   10. SUITCASE & PACKED ITEMS
+======================================== */
+
+.case-area {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* Main suitcase illustration */
+
+.case-art {
+    display: block;
+    width: 100%;
+    aspect-ratio: 400 / 330;
+    filter: drop-shadow(0 12px 15px rgba(53, 31, 24, .20));
+}
+
+/* Items displayed inside the suitcase */
+
+.packed-items {
+    position: absolute;
+    top: 59%;
+    left: 15%;
+    right: 15%;
+    height: 19%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.packed-items svg {
+    width: 33%;
+    height: 100%;
+    filter: none;
+    animation: packIn .35s ease both;
+}
+
+/* Packing counter */
+
+#counter {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 20px;
+    letter-spacing: .10em;
+    color: #805749;
+    margin-top: 12px;
+}
+
+
+/* ========================================
+   11. PACKING NAVIGATION
+======================================== */
+
+.packing-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.packing-actions button {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 18px;
+    padding: 17px 28px;
+}
+
+/* Instructions underneath the buttons */
+
+.packing-paper .packing-hint {
+    font-size: 15px;
+    color: #805749;
+    margin-top: 14px;
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   12. MEMORY POPUP
+======================================== */
+
+#memory {
+    width: min(760px, calc(100% - 32px));
+    max-height: 90svh;
+    padding: clamp(28px, 4vw, 48px);
+    border: 1px solid #ae805d;
+    border-radius: 5px;
+    color: var(--ink);
+    background: radial-gradient(
+        ellipse at center,
+        #fff3df,
+        #ecd5b5
+    );
+    box-shadow: 0 24px 80px rgba(20, 10, 8, .45);
+    text-align: center;
+    overflow-y: auto;
+}
+
+/* Popup entrance animation */
+
+#memory[open] {
+    animation: appear .3s ease both;
+}
+
+/* Dark and blurred background */
+
+#memory::backdrop {
+    background: rgba(25, 14, 10, .65);
+    backdrop-filter: blur(5px);
+}
+
+/* Object category */
+
+#memory .chapter {
+    color: #855344;
+    justify-content: center;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+/* Memory illustration */
+
+.memory-art {
+    display: block;
+    width: 100%;
+    height: 230px;
+    margin: 10px auto 20px;
+    filter: drop-shadow(0 6px 5px rgba(53, 31, 24, .12));
+}
+
+/* Memory title */
+
+#memory h2 {
+    font-size: clamp(36px, 4vw, 58px);
+    margin: 12px 0 20px;
+}
+
+/* Memory story */
+
+#memory p {
+    color: #65473b;
+    font-size: 19px;
+    line-height: 1.85;
+    max-width: 570px;
+    margin: 0 auto 22px;
+}
+
+/* Close popup button */
+
+.close-memory {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    padding: 5px 12px;
+    border: 0;
+    color: #65473b;
+    background: transparent;
+    font-size: 28px;
+}
+
+.close-memory:hover {
+    background: #e9cfaa;
+}
+
+/* Popup action buttons */
+
+.memory-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.memory-actions button {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 18px;
+    padding: 16px 24px;
+}
+
+/* Memory status message */
+
+#memory-status {
+    font-size: 14px !important;
+}
+
+#memory-status:empty {
+    display: none;
+}
+
+/* Keyboard navigation */
+
+.packing-paper button:focus-visible,
+#memory button:focus-visible {
+    outline-color: #805044;
+}
+
+
+/* ========================================
+   13. CHAPTER 03: TEMPORARY PLACEHOLDER
+======================================== */
+
+.next {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 30px;
+    text-align: center;
+    background: #f0dfc7;
+    color: var(--ink);
+}
+
+.next h2 {
+    font-size: clamp(36px, 5vw, 65px);
+}
+
+.next p,
+.next .chapter {
+    color: #65473b;
+}
+
+
+/* ========================================
+   14. ANIMATIONS & TRANSITIONS
+======================================== */
+
+/* Page exit */
+
+.leaving {
+    animation: leave .5s ease both;
+}
+
+/* Background zoom */
+
+@keyframes settle {
+    from {
+        transform: scale(1.045);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Content entrance */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Page fade out */
+
+@keyframes leave {
+    to {
+        opacity: 0;
+    }
+}
+
+/* Animation when packing an object */
+
+@keyframes packIn {
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scale(.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ========================================
+   15. TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1000px) {
+    .packing {
+        padding: 24px;
+    }
+
+    .packing-paper {
+        padding: 28px;
+    }
+
+    .packing-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .case-area {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        max-width: 440px;
+    }
+
+    .object svg {
+        height: 135px;
+    }
+}
+
+
+/* ========================================
+   16. MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 650px) {
+
+    /* Introduction */
+
+    .intro {
+        padding: 26px 24px;
+    }
+
+    .intro::after {
+        background: linear-gradient(
+            90deg,
+            #201310cc,
+            #20131066
+        );
+    }
+
+    .edition,
+    footer > span:last-child {
+        display: none;
+    }
+
+    h1 {
+        font-size: clamp(44px, 10vw, 64px);
+    }
+
+    /* Packing page */
+
+    .packing {
+        padding: 20px;
+    }
+
+    .packing-paper {
+        padding: 22px 16px;
+    }
+
+    .packing-paper h2 {
+        font-size: clamp(36px, 9vw, 52px);
+    }
+
+    .packing-paper > p {
+        font-size: 16px;
+    }
+
+    .packing-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    /* Move suitcase above the objects */
+
+    .case-area {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        max-width: 400px;
+    }
+
+    .objects {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .objects .object {
+        width: 100%;
+        margin: 0;
+        grid-column: auto;
+        transform: none;
+    }
+
+    .object {
+        min-height: 145px;
+        padding: 8px;
+    }
+
+    .object svg {
+        height: 120px;
+    }
+
+    .object strong {
+        font-size: 18px;
+    }
+
+    .object small {
+        font-size: 13px;
+    }
+
+    #counter {
+        font-size: 14px;
+    }
+
+    .packing-actions {
+        flex-direction: column;
+    }
+
+    .packing-actions button {
+        font-size: 14px;
+        padding: 14px;
+    }
+
+    /* Memory popup */
+
+    #memory {
+        padding: 28px 20px;
+    }
+
+    .memory-art {
+        height: 170px;
+    }
+
+    #memory h2 {
+        font-size: 36px;
+    }
+
+    #memory p {
+        font-size: 17px;
+    }
+
+    .memory-actions {
+        flex-direction: column;
+    }
+
+    .memory-actions button {
+        font-size: 14px;
+    }
+
+    footer {
+        font-size: 11px;
+    }
+}
+
+
+/* ========================================
+   17. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* ========================================
+   18. CHAPTER 03: MEMORY EXPERIENCE
+======================================== */
+.memory-chapter {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 32px clamp(24px, 4vw, 70px) 26px;
+    background: linear-gradient(#24171188, #241711b0), url('assets/rugs.webp') center / cover;
+    animation: appear .65s ease both;
+}
+.memory-spread {
+    width: min(1450px, 100%);
+    margin: auto;
+    padding: clamp(24px, 3vw, 46px);
+    background: radial-gradient(ellipse at center, #fff3df, #ecd5b5);
+    color: var(--ink);
+    border: 1px solid #bc946b;
+    outline: 1px solid #eac69a;
+    outline-offset: 5px;
+    box-shadow: 0 22px 80px #140a084d;
+}
+.memory-heading { text-align: center; }
+.memory-heading .chapter { justify-content: center; color: #855344; }
+.memory-heading h2 { font-size: clamp(42px, 5vw, 78px); margin: 12px 0; }
+.memory-heading p { color: #65473b; margin-bottom: 24px; }
+.memory-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(24px, 4vw, 60px);
+    align-items: center;
+}
+.keepsake-panel { min-width: 0; text-align: center; }
+.keepsake-frame {
+    background: linear-gradient(#25171055, #25171055), url('assets/rugs.webp') center / cover;
+    padding: clamp(24px, 4vw, 52px);
+    border: 6px double #c49b70;
+    box-shadow: 0 10px 24px #38201533;
+}
+.keepsake-art {
+    display: block;
+    width: 100%;
+    height: clamp(230px, 29vw, 420px);
+    filter: drop-shadow(0 14px 12px #1c110c88);
+    animation: appear .55s ease both;
+}
+.keepsake-caption { font: italic 25px Georgia, serif; margin: 16px 0; color: #65473b; }
+.keepsake-tabs { display: flex; justify-content: center; gap: 10px; }
+.keepsake-tab {
+    flex: 1;
+    min-width: 0;
+    max-width: 145px;
+    padding: 8px 4px;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid #bc946b66;
+}
+.keepsake-tab svg { display: block; width: 100%; height: 75px; }
+.keepsake-tab small { display: block; font: 14px Georgia, serif; }
+.keepsake-tab.active, .keepsake-tab:hover { background: #d6bd9355; border-color: #9b493d; }
+.memory-letter {
+    min-width: 0;
+    min-height: 450px;
+    padding: clamp(22px, 3vw, 42px);
+    border: 1px solid #c8a77e;
+    background: linear-gradient(130deg, #fff5e5, #f0dfc7);
+    box-shadow: 5px 8px 20px #63433122;
+}
+.memory-number { font-size: 12px; letter-spacing: .23em; color: #855344; }
+.memory-letter h3 { font: normal clamp(30px, 3.2vw, 49px)/1.12 Georgia, serif; margin: 18px 0; }
+.memory-letter p { color: #65473b; font-size: 18px; line-height: 1.7; margin: 0 0 14px; }
+.memory-recollection { font-family: Georgia, serif; }
+.memory-ornament { text-align: center; color: #9b493d; margin: 16px 0; }
+.memory-letter .reflection-question { font: italic 21px/1.4 Georgia, serif; color: #513127; }
+.reflection-choices { display: grid; gap: 10px; }
+.reflection-choice { background: transparent; color: #65473b; border-color: #ba946f; text-align: left; font: 17px/1.4 Georgia, serif; padding: 13px 16px; }
+.reflection-choice:hover { background: #e9cfaa; }
+.reflection-choice.chosen { color: #fff2db; background: #9b493d; border-color: #9b493d; }
+.memory-letter .reflection-response { font: italic 17px/1.5 Georgia, serif; margin: 14px 0 0; min-height: 52px; color: #805044; }
+.memory-navigation, .chapter-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+.memory-navigation { justify-content: space-between; border-top: 1px solid #bc946b88; padding-top: 18px; }
+.memory-navigation button, .chapter-controls button { font: 17px Georgia, serif; }
+#memory-progress { font: 17px Georgia, serif; color: #805749; }
+.memory-spread .chapter-note { text-align: center; color: #805749; font-size: 14px; margin: 12px 0 0; }
+.memory-spread button:focus-visible { outline-color: #805044; }
+.turn-page { animation: appear .45s ease both; }
+@media (max-width: 850px) {
+    .memory-layout { grid-template-columns: minmax(0, 1fr); }
+    .keepsake-art { height: 260px; }
+    .memory-letter { min-height: 0; }
+}
+@media (max-width: 650px) {
+    .memory-chapter { padding: 20px; }
+    .memory-spread { padding: 22px 16px; }
+    .memory-heading h2 { font-size: 42px; }
+    .keepsake-art { height: 210px; }
+    .memory-navigation { justify-content: center; }
+    #memory-progress { order: -1; width: 100%; text-align: center; }
+    .chapter-controls { flex-direction: column; }
+    .chapter-controls button { width: 100%; }
+    .memory-letter p { font-size: 16px; }
+}
+
+/* ========================================
+   19. CHAPTER 04: SELECTION — LETTING GO
+======================================== */
+.selection-chapter {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding: 32px clamp(24px, 4vw, 70px) 26px;
+    background: linear-gradient(#24171199, #241711cc), url('assets/rugs.webp') center / cover;
+    animation: appear .7s ease both;
+}
+.selection-paper {
+    width: min(1450px, 100%);
+    margin: auto;
+    padding: clamp(22px, 4vw, 48px);
+    text-align: center;
+    color: var(--ink);
+    background: radial-gradient(ellipse at center, #fff3df, #ecd5b5);
+    border: 1px solid #bc946b;
+    outline: 1px solid #eac69a;
+    outline-offset: 5px;
+    box-shadow: 0 22px 80px #140a084d;
+}
+.selection-paper .chapter { justify-content: center; color: #855344; }
+.selection-paper h2 { font-size: clamp(38px, 5vw, 76px); margin: 16px 0; }
+.selection-paper p { color: #65473b; }
+.goodbye-objects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 3vw, 42px);
+    max-width: 1050px;
+    margin: 0 auto 24px;
+}
+.goodbye-object {
+    background: transparent;
+    border: 1px solid #bc946b88;
+    color: var(--ink);
+    padding: 16px 8px;
+    min-width: 0;
+}
+.goodbye-object svg {
+    display: block;
+    width: 100%;
+    height: clamp(120px, 17vw, 240px);
+    filter: drop-shadow(0 8px 6px #35251f33);
+}
+.goodbye-object strong { display: block; font: normal clamp(18px, 2vw, 28px) Georgia, serif; }
+.goodbye-object small { display: block; margin-top: 8px; font: italic 16px Georgia, serif; color: #805749; }
+.goodbye-object:hover, .goodbye-object.chosen { background: #d6bd9355; border-color: #9b493d; }
+.farewell-note {
+    max-width: 780px;
+    margin: 24px auto;
+    padding: clamp(20px, 3vw, 35px);
+    border: 1px solid #c8a77e;
+    background: #fff5e5;
+    box-shadow: 5px 8px 20px #63433122;
+    animation: appear .45s ease both;
+}
+.farewell-note h3 { font: normal 34px Georgia, serif; margin: 16px 0; }
+.farewell-note p { font: 19px/1.65 Georgia, serif; margin: 12px 0; }
+.farewell-note .farewell-question, #farewell-response { font-style: italic; }
+#farewell-response:empty { display: none; }
+#selection-hint { font-size: 14px; margin: 14px 0 0; }
+.selection-paper button:focus-visible { outline-color: #805044; }
+@media (max-width: 650px) {
+    .selection-chapter { padding: 20px; }
+    .selection-paper { padding: 22px 16px; }
+    .goodbye-objects { gap: 6px; }
+    .goodbye-object { padding: 8px 3px; }
+    .goodbye-object svg { height: 90px; }
+    .goodbye-object strong { font-size: 15px; overflow-wrap: anywhere; }
+    .goodbye-object small { font-size: 12px; }
+    .farewell-note p { font-size: 17px; }
+}
+
+/* ========================================
+   20. CHAPTER 05: DEPARTURE
+======================================== */
+.departure-chapter {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 32px clamp(24px, 5vw, 80px) 26px;
+    background: linear-gradient(90deg, #241711eb, #241711a6), url('assets/rugs.webp') center / cover;
+    animation: appear .7s ease both;
+}
+.departure-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 80px);
+    width: min(1450px, 100%);
+    margin: auto;
+    padding: 32px 0;
+}
+.departure-copy h2 { font-size: clamp(46px, 6vw, 94px); }
+.departure-copy p { max-width: 650px; font: normal clamp(19px, 2vw, 27px)/1.65 Georgia, serif; }
+.departure-steps { color: #ebc69b; letter-spacing: .14em; font-size: 13px; margin-bottom: 22px; }
+.departure-back { display: block; margin-top: 15px; background: transparent; border-color: #dba98966; }
+.departure-back:hover { background: #ffffff15; }
+.departure-window {
+    position: relative;
+    aspect-ratio: 4 / 4.6;
+    max-height: 620px;
+    overflow: hidden;
+    border: 15px solid #7c5037;
+    outline: 2px solid #d0a773;
+    border-radius: 48% 48% 3px 3px / 27% 27% 3px 3px;
+    box-shadow: 0 24px 80px #100907aa, inset 0 0 30px #2f211a88;
+}
+.departure-sky { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#534756, #b77c6a 55%, #f2c58e); transition: background 1s; }
+.departure-sun { position: absolute; width: 24%; aspect-ratio: 1; border-radius: 50%; background: #ffe3ad; top: 40%; left: 58%; box-shadow: 0 0 70px #ffd493aa; transition: transform 1.6s ease; }
+.departure-hill { position: absolute; width: 180%; height: 48%; left: -40%; bottom: -13%; border-radius: 50% 60% 0 0; transform: rotate(-12deg); transition: transform 2s ease; }
+.hill-far { background: #a17c70; bottom: 3%; }
+.hill-near { background: #776e60; left: -5%; bottom: -8%; transform: rotate(16deg); }
+.hill-front { background: #4b544a; bottom: -24%; }
+.window-cross { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 48.5%, #70472f 48.5% 51.5%, transparent 51.5%), linear-gradient(0deg, transparent 44%, #70472f 44% 47%, transparent 47%); transition: opacity 1s; }
+.departure-sill { position: absolute; bottom: 0; height: 5%; background: #a77b52; width: 100%; }
+.departure-chapter[data-beat="1"] .window-cross, .departure-chapter[data-beat="2"] .window-cross { opacity: 0; }
+.departure-chapter[data-beat="1"] .hill-near { transform: translateX(-14%) rotate(16deg); }
+.departure-chapter[data-beat="2"] .departure-sun { transform: translate(-45%, -65%); }
+.departure-chapter[data-beat="2"] .hill-front { transform: translateX(13%) rotate(-12deg); }
+.departure-chapter[data-beat="2"] .departure-sky { background: linear-gradient(#9b9da0, #edc296 65%, #f9dcaa); }
+.departure-postcard {
+    width: min(1200px, 100%);
+    margin: 0 auto 24px;
+    padding: clamp(24px, 4vw, 55px);
+    background: radial-gradient(ellipse, #fff3df, #ecd5b5);
+    border: 1px solid #bc946b;
+    outline: 1px solid #eac69a;
+    outline-offset: 5px;
+    color: var(--ink);
+    text-align: center;
+    animation: appear .8s ease both;
+}
+.departure-postcard .chapter { color: #805044; justify-content: center; }
+.departure-postcard h3 { font: normal clamp(32px, 4vw, 56px) Georgia, serif; margin: 18px 0 28px; }
+.departure-postcard p { color: #65473b; }
+.departure-keepsakes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 24px 0; }
+.departure-keepsake { padding: 16px; border-top: 1px solid #bc946b; }
+.departure-keepsake svg { width: 100%; height: 160px; filter: drop-shadow(0 5px 5px #35251f33); }
+.departure-keepsake h4 { font: normal 24px Georgia, serif; margin: 10px 0; }
+.departure-keepsake p { font: italic 17px/1.6 Georgia, serif; margin: 0; }
+.departure-signoff { font: italic 25px Georgia, serif; }
+.departure-postcard button { margin: 5px; }
+.departure-postcard button:focus-visible { outline-color: #805044; }
+@media (max-width: 800px) {
+    .departure-scene { grid-template-columns: minmax(0, 1fr); }
+    .departure-window { width: min(100%, 420px); margin: auto; aspect-ratio: 4 / 3; }
+    .departure-keepsakes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ========================================
+   21. FINAL EXPERIENCE POLISH
+======================================== */
+.explored-counter {
+    font: italic 15px/1.5 Georgia, serif;
+    color: #65473b;
+    margin: 8px 0 0;
+}
+.object.is-explored:not(.is-packed) small { color: #65473b; }
+.flying-keepsake {
+    position: fixed;
+    z-index: 10000;
+    pointer-events: none;
+    overflow: visible;
+    filter: drop-shadow(0 8px 8px #35251f44);
+}
+.departure-postcard { scroll-margin-top: 24px; }
+.departure-chapter[data-beat="1"] .hill-far { transform: translateX(-8%) rotate(-12deg); }
+.departure-chapter[data-beat="1"] .hill-front { transform: translateX(-20%) rotate(-12deg); }
+.departure-chapter[data-beat="2"] .hill-near { transform: translateX(8%) rotate(16deg); }
+@media (max-width: 400px) {
+    header, footer { gap: 10px; }
+    .progress { gap: 9px; }
+    .packing, .memory-chapter, .selection-chapter, .departure-chapter { padding: 20px 14px; }
+    .packing-paper { padding: 20px 12px; }
+    .object strong { overflow-wrap: anywhere; }
+}
+@media print {
+    body { background: white; color: #2f211a; }
+    .departure-chapter { display: block; padding: 0; background: white; animation: none; }
+    .departure-chapter > header, .departure-chapter > footer, .departure-scene, .departure-postcard button, dialog { display: none !important; }
+    .departure-postcard { width: 100%; margin: 0; box-shadow: none; animation: none; outline: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .departure-keepsakes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .departure-keepsake { break-inside: avoid; }
+    .departure-keepsake svg { height: 110px; }
+}
+
+
+/* ========================================
+   18. LYDIA'S BACKSTORY & NEW YORK ARRIVAL
+======================================== */
+.intro .content { padding: clamp(28px, 4vh, 55px) 0; max-width: 860px; }
+.intro .content h1 { font-size: clamp(46px, 6vw, 96px); margin: 20px 0; }
+.intro .intro-tagline { margin-bottom: 18px; color: #f4d7ac; }
+.lydia-backstory { max-width: 700px; margin-bottom: 24px; }
+.lydia-backstory p { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.65; margin: 0 0 12px; }
+.lydia-backstory .lydia-mission { border-left: 2px solid #ebc69b; padding-left: 16px; color: #ffedce; font-weight: bold; }
+.new-life-note { max-width: 570px; margin: 0 auto 18px; padding: 14px 20px; border-left: 3px solid #9b493d; background: #e8cdaa66; text-align: left; }
+.new-life-note h3 { font: normal 20px Georgia, serif; color: #774839; margin: 0 0 6px; }
+#memory .new-life-note p { margin: 0; font-size: 16px; line-height: 1.6; }
+#memory .memory-art { height: clamp(125px, 20vh, 205px); }
+.nyc-skyline { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 1.2s ease; }
+.nyc-skyline svg { position: absolute; bottom: 0; width: 100%; height: 65%; }
+.departure-chapter[data-beat="2"] .nyc-skyline { opacity: 1; }
+.departure-chapter[data-beat="2"] .departure-hill { opacity: 0; }
+.departure-hill { transition: opacity 1s ease, transform 1.2s ease; }
+.postcard-destination { font-style: italic; }
+@media (max-width: 650px) {
+    .intro .content h1 { font-size: clamp(42px, 10vw, 64px); }
+    .lydia-backstory p { font-size: 16px; }
+    .new-life-note { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nyc-skyline, .departure-hill { transition: none; }
+}
+
+
+/* Chapter 01: Lydia character only */
+.intro .lydia-character {
+    position: absolute;
+    right: 8%;
+    bottom: 9%;
+    height: 82%;
+    width: 36%;
+    object-fit: contain;
+    object-position: bottom center;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@media (max-width: 900px) {
+    .intro .lydia-character {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: min(75%, 340px);
+        height: auto;
+        align-self: center;
+        margin-bottom: 24px;
+    }
+}
+
+
+/* ========================================
+   22. INTRODUCTION: FINAL VISUAL POLISH
+======================================== */
+
+/* Give Lydia depth without adding a visible image box. */
+.intro .lydia-character {
+    filter: drop-shadow(10px 14px 12px rgba(18, 9, 5, .65))
+            drop-shadow(0 0 22px rgba(24, 12, 8, .35));
+}
+
+/* Keep the original headline and character placement. */
+.intro .content {
+    position: relative;
+    z-index: 1;
+}
+
+.intro .intro-tagline {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(19px, 1.6vw, 24px);
+    font-style: italic;
+    margin-bottom: 24px;
+}
+
+/* More readable story paragraphs. */
+.intro .lydia-backstory {
+    max-width: 760px;
+    margin-bottom: 22px;
+}
+
+.intro .lydia-backstory p {
+    font-size: clamp(19px, 1.4vw, 22px);
+    line-height: 1.65;
+    margin-bottom: 16px;
+    text-shadow: 0 1px 5px rgba(20, 10, 6, .7);
+}
+
+/* A warm golden panel for the audience's task. */
+.intro .lydia-backstory .lydia-mission {
+    margin: 22px 0 0;
+    padding: 17px 22px;
+    background: rgba(166, 116, 58, .72);
+    border: 1px solid rgba(218, 174, 112, .55);
+    border-left: 3px solid #b88b50;
+    border-radius: 4px;
+    color: #fff2db;
+    font-size: clamp(18px, 1.3vw, 21px);
+    font-weight: 600;
+    line-height: 1.55;
+    box-shadow: 0 5px 18px rgba(20, 10, 6, .2);
+    text-shadow: none;
+}
+
+@media (min-width: 901px) {
+    .intro .content {
+        max-width: min(860px, 55%);
+    }
+}
+
+@media (max-width: 650px) {
+    .intro .lydia-backstory p {
+        font-size: 18px;
+    }
+    .intro .lydia-backstory .lydia-mission {
+        font-size: 17px;
+        padding: 14px 16px;
+    }
+}
+
+/* Slightly larger introduction button label. */
+.intro #begin {
+    font-size: 17px;
+}
+
+
+/* ========================================
+   23. LYDIA THROUGHOUT THE STORY
+======================================== */
+
+/* Reuse the introduction character, without frames or captions. */
+.scene-lydia {
+    display: block;
+    object-fit: contain;
+    object-position: center bottom;
+    pointer-events: none;
+    filter: drop-shadow(6px 9px 9px rgba(35, 19, 11, .38));
+}
+
+/* Chapter 02: keep the packing area clear and interactive. */
+.packing-story-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(95px, 12vw, 170px);
+    align-items: center;
+    gap: 16px;
+    max-width: 1220px;
+    margin: 0 auto 10px;
+}
+
+.packing-story-copy { min-width: 0; }
+.packing-story-copy > p {
+    color: #65473b;
+    max-width: 1000px;
+    margin: 0 auto;
+    font-size: 19px;
+    line-height: 1.7;
+}
+.packing-lydia {
+    width: 100%;
+    height: clamp(145px, 16vw, 220px);
+}
+
+/* Chapter 03: Lydia and the selected keepsake share the scene. */
+.keepsake-frame {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+}
+.memory-lydia {
+    width: 100%;
+    height: clamp(200px, 27vw, 390px);
+    filter: drop-shadow(5px 8px 9px rgba(20, 10, 6, .65));
+}
+
+/* Chapter 04: a quiet presence during the final goodbye. */
+.farewell-lydia-layout {
+    display: grid;
+    grid-template-columns: minmax(90px, 135px) minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+}
+.farewell-lydia { width: 100%; height: 215px; }
+
+/* Chapter 05: Lydia stands in front of the landscape at home
+   and on arrival. The flight remains a clear window view. */
+.departure-visual { position: relative; min-width: 0; }
+.departure-lydia {
+    position: absolute;
+    bottom: 0;
+    left: -8%;
+    width: 55%;
+    height: 87%;
+    object-position: left bottom;
+    filter: drop-shadow(9px 9px 12px rgba(20, 10, 6, .65));
+    transition: opacity .5s ease;
+}
+.departure-chapter[data-beat="1"] .departure-lydia { opacity: 0; visibility: hidden; }
+
+@media (max-width: 650px) {
+    .packing-story-heading { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .packing-story-copy > p { font-size: 16px; }
+    .packing-lydia { width: 110px; height: 145px; margin: auto; }
+    .memory-lydia { height: 190px; }
+    .farewell-lydia-layout { grid-template-columns: 1fr; text-align: center; gap: 4px; }
+    .farewell-lydia { width: 100px; height: 160px; margin: auto; }
+    .departure-lydia { left: 0; width: 48%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .departure-lydia { transition: none; }
+}
